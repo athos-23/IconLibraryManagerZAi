@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>IconLibraryManager</RootNamespace>
+    <AssemblyName>IconLibraryManager</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Product>Icon Library Manager</Product>
+    <Description>Gestore portatile di librerie di icone Windows (.icl)</Description>
+    <NeutralLanguage>it-IT</NeutralLanguage>
+    <PlatformTarget>x64</PlatformTarget>
+
+    <!-- Consente la compilazione incrociata anche da ambienti non Windows (es. verifica su CI Linux).
+         Su GitHub Actions (windows-latest) non ha effetti. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+
+    <!-- Distribuzione portable: eseguibile singolo self-contained, senza installazione. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <SatelliteResourceLanguages>it</SatelliteResourceLanguages>
+
+    <!-- Icona dell'eseguibile (generata e inclusa nel progetto). -->
+    <ApplicationIcon Condition="Exists('Assets/app.ico')">Assets/app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="Svg.Skia" Version="5.2.4" />
+  </ItemGroup>
+
+</Project>

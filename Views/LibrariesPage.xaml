@@ -1,0 +1,58 @@
+<UserControl x:Class="IconLibraryManager.Views.LibrariesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DockPanel Margin="16,20">
+
+        <TextBlock DockPanel.Dock="Top" Text="Librerie" FontSize="20" FontWeight="Bold" Margin="0,0,0,12" />
+
+        <Border DockPanel.Dock="Top"
+                Background="{DynamicResource CardBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                CornerRadius="8" Padding="10" Margin="0,0,0,12">
+            <WrapPanel>
+                <Button Content="Nuova libreria" Command="{Binding NuovaCommand}" Style="{StaticResource AccentButton}" />
+                <Button Content="Apri come corrente" Command="{Binding ApriCommand}" Margin="8,0,0,0" />
+                <Button Content="Rinomina" Command="{Binding RinominaCommand}" Margin="8,0,0,0" />
+                <Button Content="Duplica" Command="{Binding DuplicaCommand}" Margin="8,0,0,0" />
+                <Button Content="Esporta (.zip)" Command="{Binding EsportaCommand}" Margin="8,0,0,0" />
+                <Button Content="Importa (.zip)" Command="{Binding ImportaCommand}" Margin="8,0,0,0" />
+                <Button Content="Genera .icl" Command="{Binding GeneraIclCommand}" Margin="8,0,0,0" />
+                <Button Content="Apri cartella" Command="{Binding ApriCartellaCommand}" Margin="8,0,0,0" />
+                <Button Content="Elimina" Command="{Binding EliminaCommand}" Margin="8,0,0,0" Style="{StaticResource DangerButton}" />
+            </WrapPanel>
+        </Border>
+
+        <TextBlock DockPanel.Dock="Bottom"
+                   Text="{Binding InfoCorrente}"
+                   Foreground="{DynamicResource TextSecondaryBrush}"
+                   Margin="2,10,0,0" />
+
+        <ListView ItemsSource="{Binding Libraries}"
+                  SelectedItem="{Binding SelectedLibrary, Mode=TwoWay}"
+                  FontSize="13">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Nome" Width="230" DisplayMemberBinding="{Binding Name}" />
+                    <GridViewColumn Header="Descrizione" Width="320" DisplayMemberBinding="{Binding Description}" />
+                    <GridViewColumn Header="Icone" Width="70" DisplayMemberBinding="{Binding Icons.Count}" />
+                    <GridViewColumn Header="Ultima modifica" Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ModifiedDate, StringFormat=dd/MM/yyyy HH:mm}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="Creata il" Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding CreatedDate, StringFormat=dd/MM/yyyy}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+    </DockPanel>
+</UserControl>

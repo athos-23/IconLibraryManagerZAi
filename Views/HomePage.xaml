@@ -1,0 +1,80 @@
+<UserControl x:Class="IconLibraryManager.Views.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20" MaxWidth="880" HorizontalAlignment="Left">
+
+            <TextBlock Text="Benvenuto in Icon Library Manager"
+                       FontSize="26" FontWeight="Bold" />
+            <TextBlock Text="Crea, gestisci e aggiorna raccolte personalizzate di icone compatibili con la finestra di selezione icone di Windows 11. Le librerie vengono generate come veri file .icl, senza strumenti esterni."
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,8,0,18" />
+
+            <!-- Statistiche -->
+            <UniformGrid Columns="3" Margin="0,0,0,20">
+                <Border Background="{DynamicResource CardBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                        CornerRadius="10" Padding="18" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding NumeroLibrerie}" FontSize="30" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock Text="Librerie" FontSize="12.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                        CornerRadius="10" Padding="18" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="{Binding NumeroIconeTotali}" FontSize="30" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock Text="Icone totali" FontSize="12.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+                <Border Background="{DynamicResource CardBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                        CornerRadius="10" Padding="18">
+                    <StackPanel>
+                        <TextBlock Text="{Binding IconeLibreriaCorrente}" FontSize="30" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock Text="Icone nella libreria corrente" FontSize="12.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <TextBlock Text="Azioni rapide" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <WrapPanel>
+                <Button Content="Crea una nuova libreria" Command="{Binding NuovaLibreriaCommand}" Style="{StaticResource AccentButton}" />
+                <Button Content="Importa icone" Command="{Binding VaiImportazioneCommand}" Margin="8,0,0,0" />
+                <Button Content="Apri il catalogo" Command="{Binding VaiCatalogoCommand}" Margin="8,0,0,0" />
+                <Button Content="Gestisci librerie" Command="{Binding VaiLibrerieCommand}" Margin="8,0,0,0" />
+            </WrapPanel>
+
+            <GroupBox Header="Come funziona" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="1. Crea una libreria dalla sezione Librerie (una libreria principale e quante secondarie vuoi)."
+                               TextWrapping="Wrap" Margin="0,0,0,6" />
+                    <TextBlock Text="2. Importa le icone dalla sezione Importazione: trascina file ICO, PNG o SVG, oppure intere cartelle. Ogni icona viene convertita automaticamente in un ICO multi-risoluzione (16, 24, 32, 48, 64, 128 e 256 pixel) e l'originale viene conservato."
+                               TextWrapping="Wrap" Margin="0,0,0,6" />
+                    <TextBlock Text="3. Consulta e organizza le icone nella sezione Catalogo: ricerca, filtri, ordinamento, anteprime a diverse dimensioni, sostituzione ed eliminazione."
+                               TextWrapping="Wrap" Margin="0,0,0,6" />
+                    <TextBlock Text="4. Il file .icl della libreria viene generato automaticamente ed è compatibile con Proprietà → Personalizza → Cambia icona."
+                               TextWrapping="Wrap" Margin="0,0,0,6" />
+                    <TextBlock Text="5. Prima di ogni modifica viene creato un backup automatico: puoi ripristinarlo in qualsiasi momento dalla sezione Backup."
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </GroupBox>
+
+            <TextBlock Margin="0,18,0,0"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap">
+                <Run Text="Libreria corrente: " /><Run Text="{Binding NomeLibreriaCorrente, Mode=OneWay}" FontWeight="SemiBold" />
+            </TextBlock>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

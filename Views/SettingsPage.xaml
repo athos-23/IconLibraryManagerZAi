@@ -1,0 +1,74 @@
+<UserControl x:Class="IconLibraryManager.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,20" MaxWidth="760" HorizontalAlignment="Left">
+
+            <TextBlock Text="Impostazioni" FontSize="20" FontWeight="Bold" Margin="0,0,0,14" />
+
+            <GroupBox Header="Tema dell'interfaccia">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton Content="Tema scuro (Dark Mode)"
+                                 IsChecked="{Binding TemaScuro}"
+                                 GroupName="Tema" Margin="0,0,24,0" />
+                    <RadioButton Content="Tema chiaro (Light Mode)"
+                                 IsChecked="{Binding TemaChiaro}"
+                                 GroupName="Tema" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Backup">
+                <StackPanel>
+                    <CheckBox Content="Crea un backup automatico prima di ogni modifica alla libreria"
+                              IsChecked="{Binding BackupAutomatico}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="Numero massimo di backup conservati per libreria (0 = illimitati):"
+                                   VerticalAlignment="Center" />
+                        <TextBox Text="{Binding BackupRetentionText, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="60" Margin="8,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Duplicati">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Durante l'importazione di file già presenti:" VerticalAlignment="Center" />
+                    <ComboBox ItemsSource="{Binding OpzioniDuplicati}"
+                              SelectedItem="{Binding DuplicatiSelezionato}"
+                              Width="200" Margin="8,0,0,0" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Cartella dati">
+                <StackPanel>
+                    <TextBlock Text="Cartella dati:" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding CartellaDati}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,2,0,0" />
+                    <TextBlock Text="Cartella librerie:" FontWeight="SemiBold" Margin="0,8,0,0" />
+                    <TextBlock Text="{Binding CartellaLibrerie}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,2,0,0" />
+                    <TextBlock Text="In modalità portable la cartella dati è accanto all'eseguibile; il percorso è configurabile nel file config.json accanto all'eseguibile (riavvio richiesto)."
+                               FontSize="11"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0" />
+                    <Button Content="Apri cartella dati"
+                            Command="{Binding ApriCartellaDatiCommand}"
+                            HorizontalAlignment="Left"
+                            Margin="0,10,0,0" />
+                </StackPanel>
+            </GroupBox>
+
+            <Button Content="Salva impostazioni"
+                    Command="{Binding SalvaCommand}"
+                    HorizontalAlignment="Left"
+                    Style="{StaticResource AccentButton}" />
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

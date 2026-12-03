@@ -1,0 +1,55 @@
+name: Compilazione
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [ created ]
+
+jobs:
+  build:
+    name: Compilazione Release (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout del repository
+        uses: actions/checkout@v4
+
+      - name: Installazione .NET SDK 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Ripristino pacchetti NuGet
+        run: dotnet restore
+
+      - name: Compilazione Release
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Pubblicazione Windows x64 (self-contained, single-file)
+        run: dotnet publish IconLibraryManager.csproj --configuration Release --output publish
+
+      - name: Caricamento eseguibile come Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: IconLibraryManager-win-x64
+          path: publish/IconLibraryManager.exe
+          if-no-files-found: error
+
+  release:
+    name: Pubblicazione release automatica
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica l'artifact compilato
+        uses: actions/download-artifact@v4
+        with:
+          name: IconLibraryManager-win-x64
+          path: artifact
+
+      - name: Pubblica la release con l'eseguibile
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifact/IconLibraryManager.exe
